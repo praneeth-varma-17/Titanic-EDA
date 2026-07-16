@@ -1,0 +1,72 @@
+import pandas as pd
+
+data = {
+    "Player": [
+        "Virat Kohli", "Rohit Sharma", "Shubman Gill", "Suryakumar Yadav",
+        "Hardik Pandya", "KL Rahul", "Rinku Singh", "Virat Kohli",
+        "Sanju Samson", "Ruturaj Gaikwad", "Tilak Varma", None,
+        "Rinku Singh", "Shubman Gill", "Yashasvi Jaiswal"
+    ],
+
+    "Team": [
+        "India", "india", "India", "INDIA",
+        "India", "India", "India", "India",
+        "India", "India", "India", "India",
+        "India ", "india", None
+    ],
+
+    "Opponent": [
+        "Australia", "England", "Pakistan", "Australia",
+        "South Africa", "England", "Pakistan", "Australia",
+        "New Zealand", "Sri Lanka", "Bangladesh", "Australia",
+        "Pakistan", "Pakistan", "England"
+    ],
+
+    "Runs": [
+        82, 45, 101, 67,
+        38, None, 29, 82,
+        55, 91, 14, 70,
+        29, 101, None
+    ],
+
+    "Balls": [
+        54, 36, 60, 31,
+        22, 41, 15, 54,
+        42, 57, 12, 48,
+        15, 60, 33
+    ],
+
+    "Fours": [
+        8, 4, 10, 6,
+        2, 5, 2, 8,
+        6, 9, 1, None,
+        2, 10, 4
+    ],
+
+    "Sixes": [
+        3, 2, 5, 4,
+        2, 1, 2, 3,
+        2, 4, 1, 2,
+        2, 5, None
+    ],
+
+    "Strike_Rate": [
+        151.85, 125.00, 168.33, 216.13,
+        172.72, 136.58, 193.33, 151.85,
+        130.95, 159.64, 116.66, 145.83,
+        193.33, 168.33, None
+    ],
+
+    "Venue": [
+        "Mumbai", "Delhi", "Chennai", "Hyderabad",
+        "Mumbai", "Delhi", "Ahmedabad", "Mumbai",
+        "Kolkata", "Pune", "Lucknow", "Delhi",
+        "Ahmedabad", "Chennai", "Delhi"
+    ]
+}
+
+df = pd.DataFrame(data)
+
+df.drop_duplicates(subset=['Player','Runs'], inplace=True)
+
+print(df.loc[[1,5]])
